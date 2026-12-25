@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101810">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Salary Vault">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>SCULPT FITNESS GYM — Salary Vault</title>
+<style>
+:root{--bg:#0c110d;--panel:#172119;--line:#304033;--lime:#c9f36b;--text:#f4f7ef;--muted:#a2afa0;--red:#ff9b8e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0,#34472c 0,transparent 36%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:720px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 14px calc(42px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-size:12px;font-weight:900;letter-spacing:1.6px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:4px}.tag{font-size:9px;color:var(--lime);border:1px solid #526642;padding:7px 9px;border-radius:20px}
+.hero{background:linear-gradient(130deg,#293b28,#18251a);border:1px solid #43553c;border-radius:22px;padding:23px 19px}.eyebrow{font-size:10px;color:var(--lime);letter-spacing:2px;font-weight:900}.hero h1{font-size:clamp(27px,7vw,38px);line-height:1;margin:12px 0 8px;letter-spacing:-1px}.hero p{color:#c0cbb9;font-size:12px;margin:0}
+.month{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 2px 10px}.month label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px}
+input{width:100%;min-width:0;background:#0f1710;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--lime)}input[type=date],input[type=month]{color-scheme:dark}.month input{max-width:165px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);min-width:0}.stat.main{background:var(--lime);color:#192218;border:0}.stat label{font-size:10px;color:var(--muted);font-weight:800}.stat.main label{color:#405333}.val{font-size:clamp(20px,5vw,26px);font-weight:900;margin-top:9px;overflow-wrap:anywhere}.sub{font-size:10px;color:var(--muted);margin-top:4px}.stat.main .sub{color:#435635}
+h2{font-size:17px;margin:23px 2px 11px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;background:#101810;border:1px solid var(--line);border-radius:13px;margin-bottom:10px}.tabs button{border:0;background:transparent;color:var(--muted);padding:11px;border-radius:9px;font-weight:800;font-size:12px}.tabs button.active{background:var(--lime);color:#172016}
+.panel,.history{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}.panel h3{font-size:14px;margin:0 0 14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:var(--muted);font-weight:800}.save{width:100%;padding:14px;border:0;border-radius:11px;background:var(--lime);color:#192218;font-weight:900;margin-top:13px}
+.status{font-size:12px;line-height:1.45;margin-top:10px;padding:10px;border-radius:10px;background:#243323;color:var(--lime);display:none}.status.show{display:block}
+.entry{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.bubble{width:35px;height:35px;border-radius:11px;background:#2c3c2b;color:var(--lime);display:grid;place-items:center;font-weight:900}.bubble.exp{background:#442c28;color:var(--red)}.detail{flex:1;min-width:0}.detail b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.detail small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.right{text-align:right}.right b{font-size:12px}.right button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:5px}.plus{color:var(--lime)}.minus{color:var(--red)}.empty{text-align:center;color:var(--muted);font-size:12px;padding:22px 8px;line-height:1.5}
+.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1;padding:11px 6px;border:1px solid var(--line);border-radius:10px;background:#1d2a20;color:var(--text);font-size:10px;font-weight:800}.actions .danger{color:var(--red)}
+.foot{text-align:center;color:#758174;font-size:10px;line-height:1.5;margin:17px 8px}.privacy{display:flex;gap:8px;align-items:flex-start;margin-top:12px;color:#a2afa0;font-size:10px;line-height:1.45}
+@media(max-width:420px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.wrap{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">SCULPT FITNESS GYM<small>PERSONAL FINANCE</small></div><div class="tag">MY SALARY VAULT</div></header>
+<section class="hero"><div class="eyebrow">YOUR WORK. YOUR EARNINGS.</div><h1>MY SALARY<br>TRACKER.</h1><p>Salary, expenses & savings — all in one place.</p></section>
+<div class="month"><label for="monthFilter">MONTHLY OVERVIEW</label><input id="monthFilter" type="month"></div>
+<section class="stats">
+<div class="stat main"><label>SALARY RECEIVED</label><div class="val" id="income">₹0</div><div class="sub">Selected month</div></div>
+<div class="stat"><label>EXPENSES</label><div class="val" id="expenses">₹0</div><div class="sub">Selected month</div></div>
+<div class="stat"><label>BALANCE</label><div class="val" id="balance">₹0</div><div class="sub">Income minus expenses</div></div>
+<div class="stat"><label>SALARY ENTRIES</label><div class="val" id="count">0</div><div class="sub">Selected month</div></div>
+</section>
+<h2>Add a record</h2>
+<div class="tabs"><button id="salaryTab" class="active" type="button">＋ Salary received</button><button id="expenseTab" type="button">− Add expense</button></div>
+<section class="panel" id="salaryPanel"><h3>Save salary received</h3><form id="salaryForm">
+<div class="fields">
+<div class="field"><label for="salaryAmount">AMOUNT (₹)</label><input id="salaryAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 18000" required></div>
+<div class="field"><label for="salaryDate">PAYMENT DATE</label><input id="salaryDate" type="date" required></div>
+<div class="field"><label for="salaryMonth">SALARY FOR MONTH</label><input id="salaryMonth" type="month" required></div>
+<div class="field"><label for="salaryNote">NOTE (OPTIONAL)</label><input id="salaryNote" maxlength="70" placeholder="Monthly salary / bonus"></div>
+</div><button class="save" type="submit">SAVE SALARY</button><div class="status" id="salaryStatus" role="status"></div>
+</form></section>
+<section class="panel" id="expensePanel" hidden><h3>Save an expense</h3><form id="expenseForm">
+<div class="fields"><div class="field"><label for="expenseAmount">AMOUNT (₹)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 500" required></div><div class="field"><label for="expenseDate">DATE</label><input id="expenseDate" type="date" required></div><div class="field full"><label for="expenseNote">DETAIL</label><input id="expenseNote" maxlength="70" placeholder="Food, travel, bills..." required></div></div>
+<button class="save" type="submit">SAVE EXPENSE</button><div class="status" id="expenseStatus" role="status"></div></form></section>
+<h2>Transaction history <span id="recordCount" style="font-size:10px;color:#9eaa9b;font-weight:500"></span></h2>
+<section class="history" id="history"><div class="empty">Your saved records will appear here.</div></section>
+<div class="actions"><button type="button" id="exportBtn">↓ EXPORT BACKUP</button><button type="button" class="danger" id="clearBtn">DELETE ALL</button></div>
+<div class="privacy">🔒 <span>Records are saved only in this browser on this iPhone. Export a backup regularly. Browser data clearing or changing devices can remove records.</span></div>
+<p class="foot">For your personal use • SCULPT FITNESS GYM</p>
+</main>
+<script>
+(function(){
+'use strict';
+const KEY='sculpt_fitness_salary_v4';
+const $=id=>document.getElementById(id);
+const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-'),monthNow=today.slice(0,7);
+$('salaryDate').value=today;$('expenseDate').value=today;$('salaryMonth').value=monthNow;$('monthFilter').value=monthNow;
+let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(data))data=[];}catch(e){data=[];}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));return true;}catch(e){return false;}}
+function fmt(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(id,msg){const el=$(id);el.textContent=msg;el.classList.add('show');}
+function render(){const m=$('monthFilter').value,rows=data.filter(x=>(x.month||String(x.date||'').slice(0,7))===m),inc=rows.filter(x=>x.type==='salary').reduce((s,x)=>s+Number(x.amount||0),0),out=rows.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);
+$('income').textContent=fmt(inc);$('expenses').textContent=fmt(out);$('balance').textContent=fmt(inc-out);$('count').textContent=rows.filter(x=>x.type==='salary').length;$('recordCount').textContent='('+rows.length+')';
+$('history').innerHTML=rows.length?rows.map(x=>'<div class="entry"><div class="bubble '+(x.type==='expense'?'exp':'')+'">'+(x.type==='salary'?'↗':'↘')+'</div><div class="detail"><b>'+esc(x.note||(x.type==='salary'?'Salary received':'Expense'))+'</b><small>'+esc(x.date)+' · '+(x.type==='salary'?'Salary':'Expense')+'</small></div><div class="right"><b class="'+(x.type==='salary'?'plus':'minus')+'">'+(x.type==='salary'?'+':'−')+fmt(Number(x.amount))+'</b><br><button type="button" data-delete="'+esc(x.id)+'">Delete</button></div></div>').join(''):'<div class="empty">No records for this month yet.<br>Add a salary entry above to see it here.</div>';}
+function switchTab(t){let s=t==='salary';$('salaryPanel').hidden=!s;$('expensePanel').hidden=s;$('salaryTab').classList.toggle('active',s);$('expenseTab').classList.toggle('active',!s);}
+$('salaryTab').addEventListener('click',()=>switchTab('salary'));$('expenseTab').addEventListener('click',()=>switchTab('expense'));$('monthFilter').addEventListener('change',render);
+$('salaryForm').addEventListener('submit',e=>{e.preventDefault();let amount=Number($('salaryAmount').value),date=$('salaryDate').value,month=$('salaryMonth').value;if(!Number.isFinite(amount)||amount<=0||!date||!month){toast('salaryStatus','Enter a valid amount, payment date and salary month.');return;}
+data.unshift({id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),type:'salary',amount,date,month,note:$('salaryNote').value.trim()||'Salary received'});let ok=persist();$('monthFilter').value=month;render();toast('salaryStatus',ok?'✓ Salary saved and shown in transaction history.':'⚠ Browser storage is blocked. Open the website in Safari.');$('salaryAmount').value='';$('salaryNote').value='';$('salaryDate').value=today;$('salaryMonth').value=month;});
+$('expenseForm').addEventListener('submit',e=>{e.preventDefault();let amount=Number($('expenseAmount').value),date=$('expenseDate').value,note=$('expenseNote').value.trim();if(!Number.isFinite(amount)||amount<=0||!date||!note){toast('expenseStatus','Complete all fields with a valid amount.');return;}data.unshift({id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),type:'expense',amount,date,month:date.slice(0,7),note});let ok=persist();$('monthFilter').value=date.slice(0,7);render();toast('expenseStatus',ok?'✓ Expense saved and shown in transaction history.':'⚠ Browser storage is blocked. Open the website in Safari.');$('expenseAmount').value='';$('expenseNote').value='';$('expenseDate').value=today;});
+$('history').addEventListener('click',e=>{let b=e.target.closest('[data-delete]');if(!b)return;if(confirm('Delete this record?')){data=data.filter(x=>String(x.id)!==b.dataset.delete);persist();render();}});
+$('clearBtn').addEventListener('click',()=>{if(confirm('Delete all saved records? Export a backup first if needed.')){data=[];persist();render();}});
+$('exportBtn').addEventListener('click',()=>{let rows=[['Type','Amount INR','Date','Salary month','Note'],...data.map(x=>[x.type,x.amount,x.date,x.month||'',x.note||''])],csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sculpt-fitness-salary-backup.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+})();
+</script>
+</body></html>
